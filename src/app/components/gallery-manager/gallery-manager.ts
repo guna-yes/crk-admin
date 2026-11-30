@@ -17,13 +17,20 @@ export class GalleryManager implements OnInit {
   readonly section = signal<GallerySection>('work');
   readonly all = signal<GalleryItem[]>([]);
   readonly items = computed(() => this.all().filter((i) => i.section === this.section()));
+  readonly loading = signal(true);
   readonly busy = signal(false);
   readonly error = signal('');
 
   ngOnInit(): void {
     this.api.getGallery().subscribe({
-      next: (items) => this.all.set(items),
-      error: () => this.error.set('Could not load the gallery.'),
+      next: (items) => {
+        this.all.set(items);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.error.set('Could not load the gallery.');
+        this.loading.set(false);
+      },
     });
   }
 
