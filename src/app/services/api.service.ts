@@ -4,8 +4,9 @@ import { Observable } from 'rxjs';
 import { NewProduct, Product, ProductPatch } from '../models/product.model';
 import { Lead, NewLead } from '../models/lead.model';
 import { GalleryItem, GallerySection } from '../models/gallery.model';
+import { environment } from '../../environments/environment';
 
-export const API_ORIGIN = 'https://crk-furnitures-api.onrender.com';
+export const API_ORIGIN = environment.apiOrigin;
 const BASE_URL = `${API_ORIGIN}/api`;
 
 export function resolveImageUrl(imageUrl: string | null): string | null {

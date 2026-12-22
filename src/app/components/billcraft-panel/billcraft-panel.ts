@@ -6,6 +6,7 @@ import '@guna-yes/billcraft-ui';
 import { BillcraftClient } from '@guna-yes/billcraft-ui/client';
 import { API_ORIGIN } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
+import { environment } from '../../../environments/environment';
 
 interface BillcraftShareDetail {
   kind: 'quote' | 'bill';
@@ -33,7 +34,7 @@ interface BillcraftPdfDetail {
 })
 export class BillcraftPanel {
   private readonly auth = inject(AuthService);
-  private readonly publicApiUrl = 'https://billcraft-api-crk-homes.guna-45a.workers.dev';
+  private readonly publicApiUrl = environment.billcraftPublicUrl;
 
   readonly client = new BillcraftClient({
     baseUrl: `${API_ORIGIN}/api/billcraft`,
