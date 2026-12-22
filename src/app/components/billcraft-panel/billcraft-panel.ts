@@ -1,5 +1,8 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
 import '@guna-yes/billcraft-ui';
+import { BillcraftClient } from '@guna-yes/billcraft-ui/client';
+import { API_ORIGIN } from '../../services/api.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-billcraft-panel',
@@ -7,15 +10,19 @@ import '@guna-yes/billcraft-ui';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <billcraft-app
-      [attr.api-url]="apiUrl"
-      [attr.api-key]="apiKey"
+      [client]="client"
       (billcraft-share)="onShare($event)"
     ></billcraft-app>
   `,
 })
 export class BillcraftPanel {
-  readonly apiUrl = 'http://localhost:8787';
-  readonly apiKey = '';
+  private readonly auth = inject(AuthService);
+  private readonly publicApiUrl = 'https://billcraft-api-crk-homes.guna-45a.workers.dev';
+
+  readonly client = new BillcraftClient({
+    baseUrl: `${API_ORIGIN}/api/billcraft`,
+    getToken: () => this.auth.getToken(),
+  });
 
   async onShare(event: Event): Promise<void> {
     const detail = (
@@ -23,7 +30,7 @@ export class BillcraftPanel {
     ).detail;
     if (!detail) return;
 
-    const shareUrl = `${this.apiUrl}/public/${detail.kind}s/${detail.shareToken}`;
+    const shareUrl = `${this.publicApiUrl}/public/${detail.kind}s/${detail.shareToken}`;
     if (navigator.share) {
       await navigator.share({
         title: `CRK Homes ${detail.kind.toUpperCase()}`,
