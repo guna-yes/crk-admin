@@ -22,6 +22,7 @@
     "@angular/router": "^22.1.0",
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
+    "@guna-yes/billcraft-ui": "^0.1.0",
     "rxjs": "~7.8.0",
     "three": "^0.185.1",
     "tslib": "^2.3.0"
