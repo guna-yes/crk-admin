@@ -11,6 +11,8 @@ import { environment } from '../../../environments/environment';
 interface BillcraftShareDetail {
   kind: 'quote' | 'bill';
   shareToken: string;
+  /** Customer page address. Missing when Billcraft is older than the customer page. */
+  url?: string;
 }
 
 interface BillcraftPdfDetail {
@@ -45,7 +47,8 @@ export class BillcraftPanel {
     const detail = (event as CustomEvent<BillcraftShareDetail>).detail;
     if (!detail) return;
 
-    const shareUrl = `${this.publicApiUrl}/public/${detail.kind}s/${detail.shareToken}`;
+    const shareUrl =
+      detail.url ?? `${this.publicApiUrl}/public/${detail.kind}s/${detail.shareToken}`;
     const title = `CRK Homes ${detail.kind.toUpperCase()}`;
 
     if (Capacitor.isNativePlatform()) {
